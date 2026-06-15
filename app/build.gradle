@@ -18,11 +18,7 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
-        buildConfigField "String", "YOUTUBE_API_KEY", "\"${localProperties.getProperty('youtube.api.key', '')}\""
-    }
-
-    buildFeatures {
-        buildConfig true
+        resValue "string", "youtube_api_key", localProperties.getProperty("youtube.api.key", "")
     }
 
     compileOptions {

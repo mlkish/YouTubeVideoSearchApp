@@ -29,7 +29,6 @@ import java.util.Map;
 
 public class MainActivity extends android.app.Activity {
     private static final String BASE_URL = "https://www.googleapis.com/";
-    private static final String API_KEY = BuildConfig.YOUTUBE_API_KEY;
     private static final int MAX_RESULTS = 25;
     private static final String[] ORDER_LABELS = {
             "Sort: Relevance", "Sort: Upload Date", "Sort: View Count", "Sort: Rating"
@@ -148,7 +147,7 @@ public class MainActivity extends android.app.Activity {
                         getSelectedOrder(),
                         getSelectedDuration(),
                         MAX_RESULTS,
-                        API_KEY
+                        getApiKey()
                 )
                 .enqueue(new Callback<YouTubeSearchResponse>() {
                     @Override
@@ -200,7 +199,7 @@ public class MainActivity extends android.app.Activity {
         }
 
         setLoading(true);
-        apiService.getVideoStats("statistics", videoIds, API_KEY)
+        apiService.getVideoStats("statistics", videoIds, getApiKey())
                 .enqueue(new Callback<VideoStatsResponse>() {
                     @Override
                     public void onResponse(@NonNull Call<VideoStatsResponse> call,
@@ -313,5 +312,9 @@ public class MainActivity extends android.app.Activity {
         } catch (NumberFormatException exception) {
             return 0;
         }
+    }
+
+    private String getApiKey() {
+        return getString(R.string.youtube_api_key);
     }
 }
