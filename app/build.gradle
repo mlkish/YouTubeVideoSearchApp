@@ -2,12 +2,6 @@ plugins {
     id "com.android.application"
 }
 
-def localProperties = new Properties()
-def localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.withInputStream { localProperties.load(it) }
-}
-
 android {
     namespace "com.example.youtubevideosearchapp"
     compileSdk 34
@@ -18,7 +12,6 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
-        resValue "string", "youtube_api_key", localProperties.getProperty("youtube.api.key", "")
     }
 
     compileOptions {
