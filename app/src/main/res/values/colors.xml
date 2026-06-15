@@ -1,0 +1,7 @@
+<resources>
+    <color name="red_youtube">#D81F26</color>
+    <color name="dark_text">#202124</color>
+    <color name="muted_text">#5F6368</color>
+    <color name="screen_background">#F7F8FA</color>
+    <color name="white">#FFFFFF</color>
+</resources>
